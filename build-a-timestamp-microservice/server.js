@@ -13,6 +13,34 @@ app.get("/", (_req, res) => {
 
 // Do not change code above this line
 
+function timestampResponse(req, res) {
+    const input = req.params.date;
+
+    let date;
+
+    if (input === undefined) {
+        date = new Date();
+    } else if (/^[+-]?\d+$/.test(input)) {
+        date = new Date(Number(input));
+    } else {
+        date = new Date(input);
+    }
+
+    if (Number.isNaN(date.getTime())) {
+        return res.json({
+            error: 'Invalid Date'
+        });
+    }
+
+    return res.json({
+        unix: date.getTime(),
+        utc: date.toUTCString()
+    });
+}
+
+app.get('/api', timestampResponse);
+app.get('/api/:date', timestampResponse);
+
 // Do not change code below this line
 
 const PORT = 8000;
